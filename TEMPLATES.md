@@ -1,11 +1,11 @@
-# These are Templates for all the functions in qb-target
+# These are Templates for all the functions in vanta-target
 
 ## AddCircleZone
 
 ### Function Format
 
 ```lua
--- This is the function from how you would use it inside qb-target/client.lua
+-- This is the function from how you would use it inside vanta-target/client.lua
 AddCircleZone(name: string, center: vector3, radius: float, options: table, targetoptions: table)
 
 options = {
@@ -40,15 +40,15 @@ targetoptions = {
 
 ```lua
   ["index"] = { -- This can be a string or a number
-    name = "name", -- This is the name of the zone recognized by PolyZone, this has to be unique so it doesn't mess up with other zones
+    name = "name", -- This is the name of the zone, this has to be unique so it doesn't mess up with other zones
     coords = vector3(x, y, z), -- These are the coords for the zone, this has to be a vector3 and the coords have to be a float value, fill in x, y and z with the coords
     radius = 1.5, -- The radius of the circlezone calculated from the center of the zone, this has to be a float value
     debugPoly = false, -- This is for enabling/disabling the drawing of the box, it accepts only a boolean value (true or false), when true it will draw the polyzone in green
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
-        num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+        num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
         targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -65,26 +65,26 @@ targetoptions = {
         gang = 'ballas', -- This is the gang, this option won't show up if the player doesn't have this gang, this can also be done with multiple gangs and grades, if you want multiple gangs you always need a grade with it: gang = {["ballas"] = 0, ["thelostmc"] = 2},
         citizenid = 'JFD98238', -- This is the citizenid, this option won't show up if the player doesn't have this citizenid, this can also be done with multiple citizenid's, if you want multiple citizenid's there is a specific format to follow: citizenid = {["JFD98238"] = true, ["HJS29340"] = true},
         drawDistance = 10.0, -- This is the distance for the sprite to draw if Config.DrawSprite is enabled, this is in GTA Units (OPTIONAL)
-        drawColor = {255, 255, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this PolyZone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
-        successDrawColor = {30, 144, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this PolyZone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
+        drawColor = {255, 255, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this zone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
+        successDrawColor = {30, 144, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this zone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
       }
     },
     distance = 2.5, -- This is the distance for you to be at for the target to turn blue, this is in GTA units and has to be a float value
   },
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
-exports['qb-target']:AddCircleZone("name", vector3(x, y, z), 1.5, { -- The name has to be unique, the coords a vector3 as shown and the 1.5 is the radius which has to be a float value
-  name = "name", -- This is the name of the zone recognized by PolyZone, this has to be unique so it doesn't mess up with other zones
+exports['vanta-target']:AddCircleZone("name", vector3(x, y, z), 1.5, { -- The name has to be unique, the coords a vector3 as shown and the 1.5 is the radius which has to be a float value
+  name = "name", -- This is the name of the zone, this has to be unique so it doesn't mess up with other zones
   debugPoly = false, -- This is for enabling/disabling the drawing of the box, it accepts only a boolean value (true or false), when true it will draw the polyzone in green
 }, {
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
-      num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+      num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
       targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -101,8 +101,8 @@ exports['qb-target']:AddCircleZone("name", vector3(x, y, z), 1.5, { -- The name 
       gang = 'ballas', -- This is the gang, this option won't show up if the player doesn't have this gang, this can also be done with multiple gangs and grades, if you want multiple gangs you always need a grade with it: gang = {["ballas"] = 0, ["thelostmc"] = 2},
       citizenid = 'JFD98238', -- This is the citizenid, this option won't show up if the player doesn't have this citizenid, this can also be done with multiple citizenid's, if you want multiple citizenid's there is a specific format to follow: citizenid = {["JFD98238"] = true, ["HJS29340"] = true},
       drawDistance = 10.0, -- This is the distance for the sprite to draw if Config.DrawSprite is enabled, this is in GTA Units (OPTIONAL)
-      drawColor = {255, 255, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this PolyZone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
-      successDrawColor = {30, 144, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this PolyZone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
+      drawColor = {255, 255, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this zone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
+      successDrawColor = {30, 144, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this zone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
     }
   },
   distance = 2.5, -- This is the distance for you to be at for the target to turn blue, this is in GTA units and has to be a float value
@@ -114,7 +114,7 @@ exports['qb-target']:AddCircleZone("name", vector3(x, y, z), 1.5, { -- The name 
 ### Function Format
 
 ```lua
--- This is the function from how you would use it inside qb-target/client.lua
+-- This is the function from how you would use it inside vanta-target/client.lua
 AddBoxZone(name: string, center: vector3, length: float, width: float, options: table, targetoptions: table)
 
 options = {
@@ -152,7 +152,7 @@ targetoptions = {
 
 ```lua
   ["index"] = { -- This can be a string or a number
-    name = "name", -- This is the name of the zone recognized by PolyZone, this has to be unique so it doesn't mess up with other zones
+    name = "name", -- This is the name of the zone, this has to be unique so it doesn't mess up with other zones
     coords = vector3(x, y, z), -- These are the coords for the zone, this has to be a vector3 and the coords have to be a float value, fill in x, y and z with the coords
     length = 1.5, -- The length of the boxzone calculated from the center of the zone, this has to be a float value
     width = 1.6, -- The width of the boxzone calculated from the center of the zone, this has to be a float value
@@ -162,9 +162,9 @@ targetoptions = {
     maxZ = 38.9, -- This is the top of the boxzone, this can be different from the Z value in the coords, this has to be a float value
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
-        num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+        num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
         targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -181,19 +181,19 @@ targetoptions = {
         gang = 'ballas', -- This is the gang, this option won't show up if the player doesn't have this gang, this can also be done with multiple gangs and grades, if you want multiple gangs you always need a grade with it: gang = {["ballas"] = 0, ["thelostmc"] = 2},
         citizenid = 'JFD98238', -- This is the citizenid, this option won't show up if the player doesn't have this citizenid, this can also be done with multiple citizenid's, if you want multiple citizenid's there is a specific format to follow: citizenid = {["JFD98238"] = true, ["HJS29340"] = true},
         drawDistance = 10.0, -- This is the distance for the sprite to draw if Config.DrawSprite is enabled, this is in GTA Units (OPTIONAL)
-        drawColor = {255, 255, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this PolyZone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
-        successDrawColor = {30, 144, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this PolyZone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
+        drawColor = {255, 255, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this zone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
+        successDrawColor = {30, 144, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this zone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
       }
     },
     distance = 2.5, -- This is the distance for you to be at for the target to turn blue, this is in GTA units and has to be a float value
   },
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
-exports['qb-target']:AddBoxZone("name", vector3(x, y, z), 1.5, 1.6, { -- The name has to be unique, the coords a vector3 as shown, the 1.5 is the length of the boxzone and the 1.6 is the width of the boxzone, the length and width have to be float values
-  name = "name", -- This is the name of the zone recognized by PolyZone, this has to be unique so it doesn't mess up with other zones
+exports['vanta-target']:AddBoxZone("name", vector3(x, y, z), 1.5, 1.6, { -- The name has to be unique, the coords a vector3 as shown, the 1.5 is the length of the boxzone and the 1.6 is the width of the boxzone, the length and width have to be float values
+  name = "name", -- This is the name of the zone, this has to be unique so it doesn't mess up with other zones
   heading = 12.0, -- The heading of the boxzone, this has to be a float value
   debugPoly = false, -- This is for enabling/disabling the drawing of the box, it accepts only a boolean value (true or false), when true it will draw the polyzone in green
   minZ = 36.7, -- This is the bottom of the boxzone, this can be different from the Z value in the coords, this has to be a float value
@@ -201,9 +201,9 @@ exports['qb-target']:AddBoxZone("name", vector3(x, y, z), 1.5, 1.6, { -- The nam
 }, {
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
-      num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+      num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
       targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -220,8 +220,8 @@ exports['qb-target']:AddBoxZone("name", vector3(x, y, z), 1.5, 1.6, { -- The nam
       gang = 'ballas', -- This is the gang, this option won't show up if the player doesn't have this gang, this can also be done with multiple gangs and grades, if you want multiple gangs you always need a grade with it: gang = {["ballas"] = 0, ["thelostmc"] = 2},
       citizenid = 'JFD98238', -- This is the citizenid, this option won't show up if the player doesn't have this citizenid, this can also be done with multiple citizenid's, if you want multiple citizenid's there is a specific format to follow: citizenid = {["JFD98238"] = true, ["HJS29340"] = true},
       drawDistance = 10.0, -- This is the distance for the sprite to draw if Config.DrawSprite is enabled, this is in GTA Units (OPTIONAL)
-      drawColor = {255, 255, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this PolyZone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
-      successDrawColor = {30, 144, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this PolyZone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
+      drawColor = {255, 255, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this zone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
+      successDrawColor = {30, 144, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this zone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
     }
   },
   distance = 2.5, -- This is the distance for you to be at for the target to turn blue, this is in GTA units and has to be a float value
@@ -233,7 +233,7 @@ exports['qb-target']:AddBoxZone("name", vector3(x, y, z), 1.5, 1.6, { -- The nam
 ### Function Format
 
 ```lua
--- This is the function from how you would use it inside qb-target/client.lua
+-- This is the function from how you would use it inside vanta-target/client.lua
 AddPolyZone(name: string, points: table, options: table, targetoptions: table)
 
 points = {
@@ -274,7 +274,7 @@ targetoptions = {
 
 ```lua
   ["index"] = { -- This can be a string or a number
-    name = "name", -- This is the name of the zone recognized by PolyZone, this has to be unique so it doesn't mess up with other zones
+    name = "name", -- This is the name of the zone, this has to be unique so it doesn't mess up with other zones
     points = { -- This will draw the polyzones in order on the specific coords, every coord is a point that it will draw on
       vector2(x, y), vector2(x, y), vector2(x, y), vector2(x, y),
     }
@@ -283,9 +283,9 @@ targetoptions = {
     maxZ = 38.9, -- This is the top of the boxzone, this can be different from the Z value in the coords, this has to be a float value
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
-        num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+        num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
         targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -302,31 +302,31 @@ targetoptions = {
         gang = 'ballas', -- This is the gang, this option won't show up if the player doesn't have this gang, this can also be done with multiple gangs and grades, if you want multiple gangs you always need a grade with it: gang = {["ballas"] = 0, ["thelostmc"] = 2},
         citizenid = 'JFD98238', -- This is the citizenid, this option won't show up if the player doesn't have this citizenid, this can also be done with multiple citizenid's, if you want multiple citizenid's there is a specific format to follow: citizenid = {["JFD98238"] = true, ["HJS29340"] = true},
         drawDistance = 10.0, -- This is the distance for the sprite to draw if Config.DrawSprite is enabled, this is in GTA Units (OPTIONAL)
-        drawColor = {255, 255, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this PolyZone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
-        successDrawColor = {30, 144, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this PolyZone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
+        drawColor = {255, 255, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this zone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
+        successDrawColor = {30, 144, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this zone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
       }
     },
     distance = 2.5, -- This is the distance for you to be at for the target to turn blue, this is in GTA units and has to be a float value
   },
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
 local points = {
   vector2(x, y, z), vector2(x, y, z), vector2(x, y, z)
 }
-exports['qb-target']:AddPolyZone("name", points, {
-  name = "name", -- This is the name of the zone recognized by PolyZone, this has to be unique so it doesn't mess up with other zones
+exports['vanta-target']:AddPolyZone("name", points, {
+  name = "name", -- This is the name of the zone, this has to be unique so it doesn't mess up with other zones
   debugPoly = false, -- This is for enabling/disabling the drawing of the box, it accepts only a boolean value (true or false), when true it will draw the polyzone in green
   minZ = 36.7, -- This is the bottom of the polyzone, this can be different from the Z value in the coords, this has to be a float value
   maxZ = 38.9, -- This is the top of the polyzone, this can be different from the Z value in the coords, this has to be a float value
 }, {
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
-      num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+      num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
       targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -343,8 +343,8 @@ exports['qb-target']:AddPolyZone("name", points, {
       gang = 'ballas', -- This is the gang, this option won't show up if the player doesn't have this gang, this can also be done with multiple gangs and grades, if you want multiple gangs you always need a grade with it: gang = {["ballas"] = 0, ["thelostmc"] = 2},
       citizenid = 'JFD98238', -- This is the citizenid, this option won't show up if the player doesn't have this citizenid, this can also be done with multiple citizenid's, if you want multiple citizenid's there is a specific format to follow: citizenid = {["JFD98238"] = true, ["HJS29340"] = true},
       drawDistance = 10.0, -- This is the distance for the sprite to draw if Config.DrawSprite is enabled, this is in GTA Units (OPTIONAL)
-      drawColor = {255, 255, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this PolyZone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
-      successDrawColor = {30, 144, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this PolyZone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
+      drawColor = {255, 255, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this zone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
+      successDrawColor = {30, 144, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this zone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
     }
   },
   distance = 2.5, -- This is the distance for you to be at for the target to turn blue, this is in GTA units and has to be a float value
@@ -356,7 +356,7 @@ exports['qb-target']:AddPolyZone("name", points, {
 ### Function Format
 
 ```lua
--- This is the function from how you would use it inside qb-target/client.lua
+-- This is the function from how you would use it inside vanta-target/client.lua
 AddComboZone(zones: table, options: table, targetoptions: table)
 
 zones = {zone1: zone, zone2: zone} -- Minimum of 2 zones
@@ -389,7 +389,7 @@ targetoptions = {
 }
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
 local zone1 = BoxZone:Create(vector3(500, 500, 100), 3.0, 5.0, {
@@ -401,15 +401,15 @@ local zone2 = BoxZone:Create(vector3(400, 400, 100), 3.0, 5.0, {
   debugPoly = false
 })
 local zones = {zone1, zone2}
-exports['qb-target']:AddComboZone(zones, {
-  name = "name", -- This is the name of the zone recognized by PolyZone, this has to be unique so it doesn't mess up with other zones
+exports['vanta-target']:AddComboZone(zones, {
+  name = "name", -- This is the name of the zone, this has to be unique so it doesn't mess up with other zones
   debugPoly = false, -- This is for enabling/disabling the drawing of the box, it accepts only a boolean value (true or false), when true it will draw the polyzone in green
 }, {
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
-      num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+      num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
       targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -426,8 +426,8 @@ exports['qb-target']:AddComboZone(zones, {
       gang = 'ballas', -- This is the gang, this option won't show up if the player doesn't have this gang, this can also be done with multiple gangs and grades, if you want multiple gangs you always need a grade with it: gang = {["ballas"] = 0, ["thelostmc"] = 2},
       citizenid = 'JFD98238', -- This is the citizenid, this option won't show up if the player doesn't have this citizenid, this can also be done with multiple citizenid's, if you want multiple citizenid's there is a specific format to follow: citizenid = {["JFD98238"] = true, ["HJS29340"] = true},
       drawDistance = 10.0, -- This is the distance for the sprite to draw if Config.DrawSprite is enabled, this is in GTA Units (OPTIONAL)
-      drawColor = {255, 255, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this PolyZone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
-      successDrawColor = {30, 144, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this PolyZone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
+      drawColor = {255, 255, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this zone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
+      successDrawColor = {30, 144, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this zone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
     }
   },
   distance = 2.5, -- This is the distance for you to be at for the target to turn blue, this is in GTA units and has to be a float value
@@ -439,7 +439,7 @@ exports['qb-target']:AddComboZone(zones, {
 ### Function Format
 
 ```lua
--- This is the function from how you would use it inside qb-target/client.lua
+-- This is the function from how you would use it inside vanta-target/client.lua
 AddTargetBone(bones: table or string, parameters: table)
 
 parameters = {
@@ -469,9 +469,9 @@ parameters = {
     bones = {'boot', 'bonnet'} -- This is your bones table, this specifies all the bones that have to be added to the targetoptions, this can be a string or a table
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
-        num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+        num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
         targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -493,19 +493,19 @@ parameters = {
   },
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
 local bones = {
   'boot',
   'bonnet'
 }
-exports['qb-target']:AddTargetBone(bones, { -- The bones can be a string or a table
+exports['vanta-target']:AddTargetBone(bones, { -- The bones can be a string or a table
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
-      num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+      num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
       targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -554,7 +554,7 @@ parameters = {
 }
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
 CreateThread(function()
@@ -564,12 +564,12 @@ CreateThread(function()
     Wait(0)
   end
   local entity = CreatePed(0, model, GetEntityCoords(PlayerPedId()), GetEntityHeading(PlayerPedId()), true, false)
-  exports['qb-target']:AddTargetEntity(entity, { -- The specified entity number
+  exports['vanta-target']:AddTargetEntity(entity, { -- The specified entity number
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
-        num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+        num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
         targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -627,7 +627,7 @@ targetoptions = {
 }
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
 CreateThread(function()
@@ -637,15 +637,15 @@ CreateThread(function()
     Wait(0)
   end
   local entity = CreatePed(0, model, GetEntityCoords(PlayerPedId()), GetEntityHeading(PlayerPedId()), true, false)
-  exports['qb-target']:AddEntityZone("name", entity, { -- The specified entity number
-    name = "name", -- This is the name of the zone recognized by PolyZone, this has to be unique so it doesn't mess up with other zones
+  exports['vanta-target']:AddEntityZone("name", entity, { -- The specified entity number
+    name = "name", -- This is the name of the zone, this has to be unique so it doesn't mess up with other zones
     debugPoly = false, -- This is for enabling/disabling the drawing of the box, it accepts only a boolean value (true or false), when true it will draw the polyzone in green
   }, {
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
-        num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+        num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
         targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -662,8 +662,8 @@ CreateThread(function()
         gang = 'ballas', -- This is the gang, this option won't show up if the player doesn't have this gang, this can also be done with multiple gangs and grades, if you want multiple gangs you always need a grade with it: gang = {["ballas"] = 0, ["thelostmc"] = 2},
         citizenid = 'JFD98238', -- This is the citizenid, this option won't show up if the player doesn't have this citizenid, this can also be done with multiple citizenid's, if you want multiple citizenid's there is a specific format to follow: citizenid = {["JFD98238"] = true, ["HJS29340"] = true},
         drawDistance = 10.0, -- This is the distance for the sprite to draw if Config.DrawSprite is enabled, this is in GTA Units (OPTIONAL)
-        drawColor = {255, 255, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this PolyZone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
-        successDrawColor = {30, 144, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this PolyZone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
+        drawColor = {255, 255, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this zone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
+        successDrawColor = {30, 144, 255, 255}, -- This is the color of the sprite if Config.DrawSprite is enabled, this will change the color for this zone only, if this is not present, it will fallback to Config.DrawColor, for more information, check the comment above Config.DrawColor (OPTIONAL)
       }
     },
     distance = 2.5, -- This is the distance for you to be at for the target to turn blue, this is in GTA units and has to be a float value
@@ -707,9 +707,9 @@ parameters = {
     }
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
-        num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+        num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
         targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -731,18 +731,18 @@ parameters = {
   },
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
 local models = {
   'a_m_m_indian_01',
 }
-exports['qb-target']:AddTargetModel(models, { -- This defines the models, can be a string or a table
+exports['vanta-target']:AddTargetModel(models, { -- This defines the models, can be a string or a table
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
-      num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+      num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
       targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -772,10 +772,10 @@ exports['qb-target']:AddTargetModel(models, { -- This defines the models, can be
 RemoveZone(name: string)
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
-exports['qb-target']:RemoveZone("name")
+exports['vanta-target']:RemoveZone("name")
 ```
 
 ## RemoveTargetBone
@@ -786,10 +786,10 @@ exports['qb-target']:RemoveZone("name")
 RemoveTargetBone(bones: table or string, labels: table or string)
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
-exports['qb-target']:RemoveTargetBone('bonnet', 'Test')
+exports['vanta-target']:RemoveTargetBone('bonnet', 'Test')
 ```
 
 ## RemoveTargetModel
@@ -800,10 +800,10 @@ exports['qb-target']:RemoveTargetBone('bonnet', 'Test')
 RemoveTargetModel(models: table or string, labels: table or string)
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
-exports['qb-target']:RemoveTargetModel('a_m_m_indian_01', 'Test')
+exports['vanta-target']:RemoveTargetModel('a_m_m_indian_01', 'Test')
 ```
 
 ## RemoveTargetEntity
@@ -814,10 +814,10 @@ exports['qb-target']:RemoveTargetModel('a_m_m_indian_01', 'Test')
 RemoveTargetEntity(entity: number or table, labels: table or string)
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
-exports['qb-target']:RemoveTargetEntity(entity, 'Test')
+exports['vanta-target']:RemoveTargetEntity(entity, 'Test')
 ```
 
 ## AddGlobalPed
@@ -852,9 +852,9 @@ parameters = {
 ```lua
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
-      num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+      num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
       targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -875,15 +875,15 @@ parameters = {
   distance = 2.5, -- This is the distance for you to be at for the target to turn blue, this is in GTA units and has to be a float value
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
-exports['qb-target']:AddGlobalPed({
+exports['vanta-target']:AddGlobalPed({
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
-      num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+      num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
       targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -937,9 +937,9 @@ parameters = {
 ```lua
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
-      num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+      num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
       targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -960,15 +960,15 @@ parameters = {
   distance = 2.5, -- This is the distance for you to be at for the target to turn blue, this is in GTA units and has to be a float value
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
-exports['qb-target']:AddGlobalVehicle({
+exports['vanta-target']:AddGlobalVehicle({
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
-      num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+      num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
       targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -1022,9 +1022,9 @@ parameters = {
 ```lua
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
-      num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+      num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
       targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -1045,15 +1045,15 @@ parameters = {
   distance = 2.5, -- This is the distance for you to be at for the target to turn blue, this is in GTA units and has to be a float value
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
-exports['qb-target']:AddGlobalObject({
+exports['vanta-target']:AddGlobalObject({
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
-      num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+      num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
       targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -1107,9 +1107,9 @@ parameters = {
 ```lua
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
-      num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+      num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
       targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -1130,15 +1130,15 @@ parameters = {
   distance = 2.5, -- This is the distance for you to be at for the target to turn blue, this is in GTA units and has to be a float value
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
-exports['qb-target']:AddGlobalPlayer({
+exports['vanta-target']:AddGlobalPlayer({
   options = { -- This is your options table, in this table all the options will be specified for the target to accept
     { -- This is the first table with options, you can make as many options inside the options table as you want
-      num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+      num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+      type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+      event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
       icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
       label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
       targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -1168,10 +1168,10 @@ exports['qb-target']:AddGlobalPlayer({
 RemoveGlobalTypeOptions(type: integer, labels: table or string)
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
-exports['qb-target']:RemoveType(1, 'Test') -- 1 is for peds
+exports['vanta-target']:RemoveType(1, 'Test') -- 1 is for peds
 ```
 
 ## RemoveGlobalPed
@@ -1182,10 +1182,10 @@ exports['qb-target']:RemoveType(1, 'Test') -- 1 is for peds
 RemoveGlobalPed(labels: table or string)
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
-exports['qb-target']:RemoveGlobalPed('Test')
+exports['vanta-target']:RemoveGlobalPed('Test')
 ```
 
 ## RemoveGlobalVehicle
@@ -1196,10 +1196,10 @@ exports['qb-target']:RemoveGlobalPed('Test')
 RemoveGlobalVehicle(labels: table or string)
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
-exports['qb-target']:RemoveGlobalVehicle('Test')
+exports['vanta-target']:RemoveGlobalVehicle('Test')
 ```
 
 ## RemoveGlobalObject
@@ -1210,10 +1210,10 @@ exports['qb-target']:RemoveGlobalVehicle('Test')
 RemoveGlobalObject(labels: table or string)
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
-exports['qb-target']:RemoveGlobalObject('Test')
+exports['vanta-target']:RemoveGlobalObject('Test')
 ```
 
 ## RemoveGlobalPlayer
@@ -1224,10 +1224,10 @@ exports['qb-target']:RemoveGlobalObject('Test')
 RemoveGlobalPlayer(labels: table or string)
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
-exports['qb-target']:RemoveGlobalPlayer('Test')
+exports['vanta-target']:RemoveGlobalPlayer('Test')
 ```
 
 ## RaycastCamera
@@ -1238,13 +1238,13 @@ exports['qb-target']:RemoveGlobalPlayer('Test')
 RaycastCamera(flag: number, playerCoords: vector3) -- Preferably 30 or -1, -1 will not interact with any hashes higher than 32 bit and 30 will not interact with the world
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
 CreateThread(function()
   while true do
     local curFlag = 30
-    local coords, distance, entity, entityType = exports['qb-target']:RaycastCamera(-1, GetEntityCoords(PlayerPedId()))
+    local coords, distance, entity, entityType = exports['vanta-target']:RaycastCamera(-1, GetEntityCoords(PlayerPedId()))
     if entityType > 0 then
       print('Got an entity')
     end
@@ -1383,9 +1383,9 @@ datatable = {
     useModel = false, -- This is the option for which target function to use, when this is set to true it'll use AddTargetModel and add these to al models of the given ped model, if it is false it will only add the options to this specific ped
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
-        num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+        num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
         targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -1412,11 +1412,11 @@ datatable = {
 },
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
 -- This is for 1 ped only
-exports['qb-target']:SpawnPed({
+exports['vanta-target']:SpawnPed({
   model = 'a_m_m_indian_01', -- This is the ped model that is going to be spawning at the given coords
   coords = vector4(x, y, z, w), -- This is the coords that the ped is going to spawn at, always has to be a vector4 and the w value is the heading
   minusOne = true, -- Set this to true if your ped is hovering above the ground but you want it on the ground (OPTIONAL)
@@ -1441,9 +1441,9 @@ exports['qb-target']:SpawnPed({
     useModel = false, -- This is the option for which target function to use, when this is set to true it'll use AddTargetModel and add these to al models of the given ped model, if it is false it will only add the options to this specific ped
     options = { -- This is your options table, in this table all the options will be specified for the target to accept
       { -- This is the first table with options, you can make as many options inside the options table as you want
-        num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+        num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+        type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+        event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
         icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
         label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
         targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -1470,7 +1470,7 @@ exports['qb-target']:SpawnPed({
 })
 
 -- This is for multiple peds, here I used 2 of the same peds
-exports['qb-target']:SpawnPed({
+exports['vanta-target']:SpawnPed({
   [1] = { -- This has to be a number otherwise it can't delete the ped afterwards
     model = 'a_m_m_indian_01', -- This is the ped model that is going to be spawning at the given coords
     coords = vector4(x, y, z, w), -- This is the coords that the ped is going to spawn at, always has to be a vector4 and the w value is the heading
@@ -1496,9 +1496,9 @@ exports['qb-target']:SpawnPed({
       useModel = false, -- This is the option for which target function to use, when this is set to true it'll use AddTargetModel and add these to al models of the given ped model, if it is false it will only add the options to this specific ped
       options = { -- This is your options table, in this table all the options will be specified for the target to accept
         { -- This is the first table with options, you can make as many options inside the options table as you want
-          num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-          type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-          event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+          num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+          type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+          event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
           icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
           label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
           targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -1548,9 +1548,9 @@ exports['qb-target']:SpawnPed({
       useModel = false, -- This is the option for which target function to use, when this is set to true it'll use AddTargetModel and add these to al models of the given ped model, if it is false it will only add the options to this specific ped
       options = { -- This is your options table, in this table all the options will be specified for the target to accept
         { -- This is the first table with options, you can make as many options inside the options table as you want
-          num = 1, -- This is the position number of your option in the list of options in the qb-target context menu (OPTIONAL)
-          type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "qbcommand", this is OPTIONAL and will only work if the event is also specified
-          event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or qbcore registered command, NOTICE: Normal command can't have arguments passed through, QBCore registered ones can have arguments passed through
+          num = 1, -- This is the position number of your option in the list of options in the vanta-target context menu (OPTIONAL)
+          type = "client", -- This specifies the type of event the target has to trigger on click, this can be "client", "server", "command" or "vantacommand" ("qbcommand" also works), this is OPTIONAL and will only work if the event is also specified
+          event = "Test:Event", -- This is the event it will trigger on click, this can be a client event, server event, command or Vanta Core registered command, NOTICE: Normal command can't have arguments passed through, Vanta Core registered ones can have arguments passed through
           icon = 'fas fa-example', -- This is the icon that will display next to this trigger option
           label = 'Test', -- This is the label of this option which you would be able to click on to trigger everything, this has to be a string
           targeticon = 'fas fa-example', -- This is the icon of the target itself, the icon changes to this when it turns blue on this specific option, this is OPTIONAL
@@ -1586,11 +1586,11 @@ exports['qb-target']:SpawnPed({
 RemoveSpawnedPed(peds: number or table)
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
 if DoesEntityExist(a_ped) then
-    exports['qb-target']:RemoveSpawnedPed({[5] = a_ped}) -- The 5 specified here is to delete the peds currentpednumber from the config, which here is the index of the ped in the config 5
+    exports['vanta-target']:RemoveSpawnedPed({[5] = a_ped}) -- The 5 specified here is to delete the peds currentpednumber from the config, which here is the index of the ped in the config 5
 ```
 
 ## AllowTargeting
@@ -1601,10 +1601,10 @@ if DoesEntityExist(a_ped) then
 AllowTargeting(allow: bool)
 ```
 
-### Export option, this will go into any client side resource file aside from qb-target's one
+### Export option, this will go into any client side resource file aside from vanta-target's one
 
 ```lua
 if IsEntityDead(PlayerPedId()) then
-    exports['qb-target']:AllowTargeting(false)
+    exports['vanta-target']:AllowTargeting(false)
 end
 ```

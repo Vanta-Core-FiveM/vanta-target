@@ -53,12 +53,26 @@ local function applyPedConfig(spawnedped, v)
 	if v.action then v.action(v) end
 end
 
+-- Returns the spawned ped, or 0 if the model doesn't exist or doesn't load within 10 s. A typo'd model
+-- used to make this wait forever and stall every ped after it.
 local function spawnOnePed(v, missionPed)
-	RequestModel(v.model)
-	while not HasModelLoaded(v.model) do Wait(0) end
 	if type(v.model) == 'string' then v.model = joaat(v.model) end
+	if not IsModelInCdimage(v.model) then
+		print(('^1[vanta-target] ped model %s does not exist; skipped^0'):format(tostring(v.model)))
+		return 0
+	end
+	RequestModel(v.model)
+	local deadline = GetGameTimer() + 10000
+	while not HasModelLoaded(v.model) do
+		if GetGameTimer() > deadline then
+			print(('^1[vanta-target] ped model %s did not load; skipped^0'):format(tostring(v.model)))
+			return 0
+		end
+		Wait(0)
+	end
 	local z = v.minusOne and (v.coords.z - 1.0) or v.coords.z
 	local ped = CreatePed(0, v.model, v.coords.x, v.coords.y, z, v.coords.w or 0.0, v.networked or false, missionPed)
+	SetModelAsNoLongerNeeded(v.model) -- release the model; the ped keeps it loaded
 	applyPedConfig(ped, v)
 	return ped
 end

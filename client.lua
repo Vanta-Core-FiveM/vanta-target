@@ -37,8 +37,8 @@ local pairs        = pairs
 local pcall        = pcall
 local table_wipe   = table.wipe
 
--- QBCore state — populated by the init thread below, captured as upvalues by CheckOptions
-local QBCore, PlayerData
+-- Vanta Core state — populated by the init thread below, captured as upvalues by CheckOptions
+local Core, PlayerData
 local ItemCheck    = function(_) return true end
 local JobCheck     = function(_) return true end
 local GangCheck    = function(_) return true end
@@ -435,7 +435,8 @@ local function EnableTarget()
 					if next(nuiData) then
 						success = true
 						SendNUIMessage({ response = 'foundTarget', data = nuiData[slot].targeticon, options = nuiData })
-						if Config.DrawSprite then
+						-- a zone whose centre is beyond the sprite draw distance has no sprite entry (this used to error)
+						if Config.DrawSprite and listSprite[closestZone.name] then
 							listSprite[closestZone.name].success = true
 						end
 						DrawOutlineEntity(entity, true)
@@ -493,6 +494,7 @@ RegisterNUICallback('selectTarget', function(option, cb)
 	SetNuiFocusKeepInput(false)
 	Wait(100)
 	targetActive, success, hasFocus = false, false, false
+	cb('ok') -- answer the page first: the early returns below used to leave its request hanging
 	if not next(sendData) then return end
 	local data = sendData[option]
 	if not data then return end
@@ -511,8 +513,8 @@ RegisterNUICallback('selectTarget', function(option, cb)
 				TriggerServerEvent(data.event, data)
 			elseif data.type == 'command' then
 				ExecuteCommand(data.event)
-			elseif data.type == 'qbcommand' then
-				TriggerServerEvent('QBCore:CallCommand', data.event, data)
+			elseif data.type == 'vantacommand' or data.type == 'qbcommand' then -- a command registered with Vanta Core
+				TriggerServerEvent('Vanta:CallCommand', data.event, data)
 			else
 				TriggerEvent(data.event, data)
 			end
@@ -520,7 +522,6 @@ RegisterNUICallback('selectTarget', function(option, cb)
 			error('No trigger setup')
 		end
 	end)
-	cb('ok')
 end)
 
 RegisterNUICallback('closeTarget', function(_, cb)
@@ -630,12 +631,21 @@ CreateThread(function()
 	end
 end)
 
--- QBCore init
+-- Vanta Core init
 
 CreateThread(function()
-	QBCore = exports['qb-core']:GetCoreObject({ 'Functions' })
-	PlayerData = QBCore.Functions.GetPlayerData()
-	ItemCheck = QBCore.Functions.HasItem
+	Core = exports['vanta-core']:GetCoreObject({ 'Functions', 'Config' })
+	PlayerData = Core.Functions.GetPlayerData()
+
+	-- Item requirements are checked by the inventory resource set in Vanta Core's Config.Integrations.
+	-- Without one running, HasItem's export call errored and broke targeting; options that need an item
+	-- are now simply hidden.
+	local inventory = Core.Config.Integrations and Core.Config.Integrations.Inventory
+	ItemCheck = function(item)
+		if not inventory or GetResourceState(inventory) ~= 'started' then return false end
+		local ok, has = pcall(Core.Functions.HasItem, item)
+		return ok and has == true
+	end
 
 	JobCheck = function(job)
 		if type(job) == 'table' then
@@ -672,17 +682,17 @@ CreateThread(function()
 	end
 end)
 
-RegisterNetEvent('QBCore:Client:OnPlayerLoaded', function()
-	PlayerData = QBCore.Functions.GetPlayerData()
+RegisterNetEvent('Vanta:Client:OnPlayerLoaded', function()
+	PlayerData = Core.Functions.GetPlayerData()
 	SpawnPeds()
 end)
 
-RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
+RegisterNetEvent('Vanta:Client:OnPlayerUnload', function()
 	PlayerData = {}
 	DeletePeds()
 end)
 
-RegisterNetEvent('QBCore:Client:OnPlayerUpdated', function(key, val)
+RegisterNetEvent('Vanta:Client:OnPlayerUpdated', function(key, val)
 	if key == 'job' then
 		local JobInfo = val
 		PlayerData.job = JobInfo

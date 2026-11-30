@@ -2,19 +2,20 @@ fx_version 'cerulean'
 game 'gta5'
 lua54 'yes'
 use_experimental_fxv2_oal 'yes'
-author 'BerkieB'
-description 'Allows players to interact with various objects and entities in the world'
-version '5.5.0'
+name 'vanta-target'
+author 'Vanta Core'
+description 'Look-and-interact targeting for Vanta Core, forked from qb-target. No PolyZone needed.'
+version '1.0.0'
+repository 'https://github.com/Vanta-Core-FiveM/vanta-target'
+
+-- Lets resources that use exports['qb-target'] or depend on qb-target run with this one instead.
+provide 'qb-target'
 
 ui_page 'html/index.html'
 
 client_scripts {
-	'@PolyZone/client.lua',
-	'@PolyZone/BoxZone.lua',
-	'@PolyZone/EntityZone.lua',
-	'@PolyZone/CircleZone.lua',
-	'@PolyZone/ComboZone.lua',
 	'config.lua',
+	'zones.lua',
 	'client.lua',
 	'registration.lua',
 	'peds.lua',
@@ -27,4 +28,4 @@ files {
 	'html/*.js'
 }
 
-dependency 'PolyZone'
+dependency 'vanta-core'

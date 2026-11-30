@@ -18,9 +18,10 @@ end
 function AddCircleZone(name, center, radius, options, targetoptions)
 	local centerType = type(center)
 	center = (centerType == 'table' or centerType == 'vector4') and vec3(center.x, center.y, center.z) or center
-	Zones[name] = CircleZone:Create(center, radius, options)
+	Zones[name] = Zone.Circle(center, radius, options)
 	targetoptions.distance = targetoptions.distance or Config.MaxDistance
 	Zones[name].targetoptions = targetoptions
+	Zone.Debug(Zones[name])
 	return Zones[name]
 end
 
@@ -29,9 +30,10 @@ exports('AddCircleZone', AddCircleZone)
 function AddBoxZone(name, center, length, width, options, targetoptions)
 	local centerType = type(center)
 	center = (centerType == 'table' or centerType == 'vector4') and vec3(center.x, center.y, center.z) or center
-	Zones[name] = BoxZone:Create(center, length, width, options)
+	Zones[name] = Zone.Box(center, length, width, options)
 	targetoptions.distance = targetoptions.distance or Config.MaxDistance
 	Zones[name].targetoptions = targetoptions
+	Zone.Debug(Zones[name])
 	return Zones[name]
 end
 
@@ -45,27 +47,30 @@ function AddPolyZone(name, points, options, targetoptions)
 			_points[i] = vec2(points[i].x, points[i].y)
 		end
 	end
-	Zones[name] = PolyZone:Create(#_points > 0 and _points or points, options)
+	Zones[name] = Zone.Poly(#_points > 0 and _points or points, options)
 	targetoptions.distance = targetoptions.distance or Config.MaxDistance
 	Zones[name].targetoptions = targetoptions
+	Zone.Debug(Zones[name])
 	return Zones[name]
 end
 
 exports('AddPolyZone', AddPolyZone)
 
 function AddComboZone(zones, options, targetoptions)
-	Zones[options.name] = ComboZone:Create(zones, options)
+	Zones[options.name] = Zone.Combo(zones, options)
 	targetoptions.distance = targetoptions.distance or Config.MaxDistance
 	Zones[options.name].targetoptions = targetoptions
+	Zone.Debug(Zones[options.name])
 	return Zones[options.name]
 end
 
 exports('AddComboZone', AddComboZone)
 
 function AddEntityZone(name, entity, options, targetoptions)
-	Zones[name] = EntityZone:Create(entity, options)
+	Zones[name] = Zone.Entity(entity, options)
 	targetoptions.distance = targetoptions.distance or Config.MaxDistance
 	Zones[name].targetoptions = targetoptions
+	Zone.Debug(Zones[name])
 	return Zones[name]
 end
 
@@ -73,7 +78,7 @@ exports('AddEntityZone', AddEntityZone)
 
 function RemoveZone(name)
 	if not Zones[name] then return end
-	if Zones[name].destroy then Zones[name]:destroy() end
+	Zone.StopDebug(Zones[name])
 	Zones[name] = nil
 end
 

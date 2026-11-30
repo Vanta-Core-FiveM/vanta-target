@@ -13,7 +13,7 @@ Config.Debug = false
 -- Enable outlines around the entity you're looking at
 Config.EnableOutline = false
 
--- Draw a Sprite on the center of a PolyZone to hint where it's located
+-- Draw a Sprite on the center of a zone to hint where it's located
 Config.DrawSprite = true
 
 -- The default distance to draw the Sprite
@@ -22,7 +22,7 @@ Config.DrawDistance = 10.0
 -- The color of the sprite in rgb, the first value is red, the second value is green, the third value is blue and the last value is alpha (opacity). Here is a link to a color picker to get these values: https://htmlcolorcodes.com/color-picker/
 Config.DrawColor = { 255, 255, 255, 255 }
 
--- The color of the sprite in rgb when the PolyZone is targeted, the first value is red, the second value is green, the third value is blue and the last value is alpha (opacity). Here is a link to a color picker to get these values: https://htmlcolorcodes.com/color-picker/
+-- The color of the sprite in rgb when the zone is targeted, the first value is red, the second value is green, the third value is blue and the last value is alpha (opacity). Here is a link to a color picker to get these values: https://htmlcolorcodes.com/color-picker/
 Config.SuccessDrawColor = { 220, 20, 60, 255 }
 
 -- The color of the outline in rgb, the first value is red, the second value is green, the third value is blue and the last value is alpha (opacity). Here is a link to a color picker to get these values: https://htmlcolorcodes.com/color-picker/
