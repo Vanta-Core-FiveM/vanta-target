@@ -1,0 +1,27 @@
+/* vanta-target page: the eye in the middle of the screen and the option menu beside it. */
+
+html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; background: transparent; }
+
+.target { position: fixed; inset: 0; display: none; }
+.target.is-open { display: block; }
+
+.target__eye { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+
+.target__menu {
+    position: absolute;
+    left: calc(50% + 26px);
+    top: 50%;
+    transform: translateY(-22px);
+    display: none;
+    max-width: 320px;
+}
+.target__menu.is-on { display: grid; }
+
+/* Options can only be clicked once the player releases the key (validTarget) */
+.target:not(.is-focused) .v-target-option { cursor: default; }
+.target:not(.is-focused) .v-target-option:hover { background: transparent; color: var(--v-text-2); }
+.target:not(.is-focused) .v-target-option:hover svg { color: var(--v-text-3); }
+.target:not(.is-focused) .v-target-option:first-child { background: var(--v-accent-soft); color: var(--v-text); }
+.target:not(.is-focused) .v-target-option:first-child svg { color: var(--v-accent-hi); }
+
+.v-target-option span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

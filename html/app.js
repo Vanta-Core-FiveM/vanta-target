@@ -1,128 +1,122 @@
-document.addEventListener("DOMContentLoaded", function () {
-    const config = {
-        StandardEyeIcon: "fas fa-eye",
-        StandardColor: "var(--md-on-surface, white)",
-        SuccessColor: "var(--md-success, #386a20)",
-    };
+// vanta-target page. client.lua sends { response = 'openTarget' | 'closeTarget' | 'foundTarget' |
+// 'validTarget' | 'leftTarget', ... }; the page posts selectTarget (option number), leftTarget, closeTarget.
 
-    const targetEye = document.getElementById("target-eye");
-    const targetLabel = document.getElementById("target-label");
-    const TargetEyeStyleObject = targetEye.style;
+const IN_GAME = typeof window.GetParentResourceName === 'function';
+const targetEl = document.getElementById('target');
+const eye = document.getElementById('eye');
+const menu = document.getElementById('menu');
 
-    function OpenTarget() {
-        targetLabel.textContent = "";
-        targetEye.style.display = "block";
-        targetEye.className = config.StandardEyeIcon;
-        TargetEyeStyleObject.color = config.StandardColor;
-    }
+// laid out for 1080p, zoomed to the real screen height
+function fit() { targetEl.style.zoom = window.innerHeight / 1080; }
+window.addEventListener('resize', fit);
+fit();
 
-    function CloseTarget() {
-        targetLabel.textContent = "";
-        targetEye.style.display = "none";
-    }
+function post(name, body) {
+    if (!IN_GAME) return;
+    fetch(`https://${GetParentResourceName()}/${name}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+        body,
+    }).catch((err) => console.error('vanta-target:', err));
+}
 
-    function createTargetOption(index, itemData) {
-        if (itemData !== null) {
-            index = Number(index) + 1;
-            const targetOption = document.createElement("div");
-            targetOption.id = `target-option-${index}`;
-            const targetIcon = document.createElement("span");
-            targetIcon.id = `target-icon-${index}`;
-            const icon = document.createElement("i");
-            icon.className = itemData.icon;
-            targetIcon.appendChild(icon);
-            targetIcon.appendChild(document.createTextNode(" "));
-            targetOption.appendChild(targetIcon);
-            targetOption.appendChild(document.createTextNode(itemData.label));
-            targetLabel.appendChild(targetOption);
-        }
-    }
+// Resources give options Font Awesome icon names; map the common ones to our icons, dot for the rest.
+const FA = [
+    [/id-card|credit-card|card|address-card|id-badge/, 'card'], // before "car": "id-card" contains "car"
+    [/car|truck|vehicle|taxi|bus|motorcycle/, 'car'], [/door|dungeon/, 'door'], [/box|archive|parachute-box|dolly/, 'box'],
+    [/key/, 'key'], [/hand|grip/, 'hand'], [/user|person|people|id-badge|address/, 'user'], [/money|dollar|coins|wallet|sack/, 'cash'],
+    [/cart|basket|store|shop|bag-shopping/, 'cart'], [/shirt|tshirt|vest|clothes|hanger/, 'shirt'], [/wrench|screwdriver|tools|toolbox/, 'wrench'],
+    [/hammer|gavel/, 'hammer'], [/phone|mobile/, 'phone'], [/heart|heartbeat|medkit|kit-medical|briefcase-medical|ambulance|hospital|syringe|pills|bandage/, 'cross'],
+    [/shield|badge|police|handcuffs|siren/, 'shield'], [/burger|hamburger|utensils|pizza|food|drumstick|cookie/, 'burger'],
+    [/glass|bottle|wine|beer|coffee|mug|water|tint/, 'bottle'], [/gas|fuel|oil/, 'fuel'], [/home|house|building|warehouse/, 'home'],
+    [/clipboard|file|note|list|sign/, 'sign'], [/eye|search|magnifying/, 'eye'], [/lock/, 'key'], [/paw|dog|cat|horse/, 'paw'],
+    [/gun|crosshairs|bullseye|weapon/, 'weapon'], [/gift/, 'gift'], [/star/, 'star'], [/clock|hourglass/, 'clock'], [/map|location|pin|marker/, 'pin'],
+    [/radio|walkie/, 'radio'], [/trash|dumpster|recycle/, 'trash'], [/plus/, 'plus'],
+];
+function optionIcon(name) {
+    if (!name) return 'dot';
+    if (VANTA_ICONS[name]) return name;
+    const n = String(name).toLowerCase();
+    for (const [pattern, ic] of FA) if (pattern.test(n)) return ic;
+    return 'dot';
+}
 
-    function FoundTarget(item) {
-        if (item.data) {
-            targetEye.className = item.data;
-        }
-        TargetEyeStyleObject.color = config.SuccessColor;
-        targetEye.classList.add("target-success");
-        targetLabel.textContent = "";
-        for (let [index, itemData] of Object.entries(item.options)) {
-            createTargetOption(index, itemData);
-        }
-    }
+const escapeText = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-    function ValidTarget(item) {
-        targetLabel.textContent = "";
-        for (let [index, itemData] of Object.entries(item.data)) {
-            createTargetOption(index, itemData);
-        }
-    }
+function renderOptions(options) {
+    const entries = Object.entries(options || {}).filter(([, o]) => o);
+    menu.innerHTML = entries.map(([index, option]) => `
+        <div class="v-target-option" data-option="${Number(index) + 1}">${icon(optionIcon(option.icon))}<span>${escapeText(option.label)}</span></div>`).join('');
+    menu.classList.toggle('is-on', entries.length > 0);
+}
 
-    function LeftTarget() {
-        targetLabel.textContent = "";
-        TargetEyeStyleObject.color = config.StandardColor;
-        targetEye.className = config.StandardEyeIcon;
-        targetEye.classList.remove("target-success");
-    }
+function clearOptions() {
+    menu.innerHTML = '';
+    menu.classList.remove('is-on');
+}
 
-    function handleMouseDown(event) {
-        const element = event.target;
-        if (element.id) {
-            const split = element.id.split("-");
-            if (split[0] === "target" && split[1] !== "eye" && event.button === 0) {
-                fetch(`https://${GetParentResourceName()}/selectTarget`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json; charset=UTF-8" },
-                    body: JSON.stringify(split[2]),
-                }).catch((error) => console.error("Error:", error));
-                CloseTarget();
-            }
-        }
-        if (event.button === 2 && !targetLabel.contains(event.target)) {
-            LeftTarget();
-            fetch(`https://${GetParentResourceName()}/leftTarget`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json; charset=UTF-8" },
-                body: "",
-            }).catch((error) => console.error("Error:", error));
-        }
-    }
+const handlers = {
+    openTarget() {
+        targetEl.classList.add('is-open');
+        targetEl.classList.remove('is-focused');
+        eye.classList.remove('is-on');
+        clearOptions();
+    },
+    closeTarget() {
+        targetEl.classList.remove('is-open', 'is-focused');
+        clearOptions();
+    },
+    foundTarget(d) {
+        eye.classList.add('is-on');
+        renderOptions(d.options);
+    },
+    validTarget(d) {
+        targetEl.classList.add('is-focused'); // the cursor is free; options can be clicked
+        renderOptions(d.data);
+    },
+    leftTarget() {
+        targetEl.classList.remove('is-focused');
+        eye.classList.remove('is-on');
+        clearOptions();
+    },
+};
 
-    function handleKeyDown(event) {
-        if (event.key === "Escape" || event.key === "Backspace") {
-            CloseTarget();
-            fetch(`https://${GetParentResourceName()}/closeTarget`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json; charset=UTF-8" },
-                body: "",
-            }).catch((error) => console.error("Error:", error));
-        }
-    }
-
-    window.addEventListener("message", function (event) {
-        switch (event.data.response) {
-            case "openTarget":
-                OpenTarget();
-                break;
-            case "closeTarget":
-                CloseTarget();
-                break;
-            case "foundTarget":
-                FoundTarget(event.data);
-                break;
-            case "validTarget":
-                ValidTarget(event.data);
-                break;
-            case "leftTarget":
-                LeftTarget();
-                break;
-        }
-    });
-
-    window.addEventListener("mousedown", handleMouseDown);
-    window.addEventListener("keydown", handleKeyDown);
-
-    window.addEventListener("unload", function () {
-        window.removeEventListener("mousedown", handleMouseDown);
-        window.removeEventListener("keydown", handleKeyDown);
-    });
+window.addEventListener('message', (e) => {
+    const handler = e.data && handlers[e.data.response];
+    if (handler) handler(e.data);
 });
+
+window.addEventListener('mousedown', (e) => {
+    const option = e.target.closest('.v-target-option');
+    if (option && e.button === 0 && targetEl.classList.contains('is-focused')) {
+        post('selectTarget', JSON.stringify(option.dataset.option));
+        handlers.closeTarget();
+        return;
+    }
+    if (e.button === 2 && !menu.contains(e.target)) {
+        handlers.leftTarget();
+        post('leftTarget', '');
+    }
+});
+
+window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' || e.key === 'Backspace') {
+        handlers.closeTarget();
+        post('closeTarget', '');
+    }
+});
+
+// Outside the game, show a sample so the look can be checked in a browser
+if (!IN_GAME) {
+    document.body.style.background = 'linear-gradient(180deg, #0d1020, #1b1413)';
+    handlers.openTarget();
+    const options = {
+        0: { icon: 'fas fa-box-open', label: 'Open trunk' },
+        1: { icon: 'fas fa-car', label: 'Open hood' },
+        2: { icon: 'fas fa-id-card', label: 'Check plate' },
+        3: { icon: 'fas fa-key', label: 'Give keys' },
+        4: { icon: 'fas fa-rocket', label: 'An unknown icon' },
+    };
+    handlers.foundTarget({ options });
+    handlers.validTarget({ data: options });
+}
